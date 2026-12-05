@@ -1,15 +1,14 @@
 extends Node2D
 
-var orbs_total = 2
-var orbs_collected = 0
+@onready var marker_2d: Marker2D = $Marker2D
 
-func _ready():
-	orbs_total = get_tree().get_nodes_in_group("orb").size()
+func _ready() -> void:
+	for player in get_tree().get_nodes_in_group("player"):
+		player.respawned.connect(_on_player_respawned.bind(player))
+		
+func _on_player_respawned(player):
+	player.global_position = marker_2d.global_position
 
-func orb_collected():
-	orbs_collected += 1
-	print("ORB:", orbs_collected, "/", orbs_total)
 
-
-func _on_button_pressed() -> void:
-	pass # Replace with function body.
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()

@@ -3,8 +3,8 @@ extends StaticBody2D
 var platform_color = "blue"
 var changeable = false
 
-var blue_texture = preload("res://blu.png")
-var orange_texture = preload("res://ora.png")
+var blue_texture = preload("res://blue.png")
+var orange_texture = preload("res://oran.png")
 
 func _ready():
 	update_visual()

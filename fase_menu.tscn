@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dnf2b4fo83rcj"]
+
+[ext_resource type="Script" uid="uid://ipt0vjqcrpvu" path="res://fase_menu.gd" id="1_2m20f"]
+
+[node name="fase_menu" type="Node2D" unique_id=2130569064]
+script = ExtResource("1_2m20f")
+
+[node name="Button_manager" type="Control" parent="." unique_id=11782352]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="fase1" type="Button" parent="Button_manager" unique_id=388118482]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 272.0
+offset_right = 144.0
+offset_bottom = 368.0
+text = "1"
+
+[node name="fase2" type="Button" parent="Button_manager" unique_id=891982928]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 272.0
+offset_right = 336.0
+offset_bottom = 368.0
+text = "2"
+
+[node name="fase3" type="Button" parent="Button_manager" unique_id=117083291]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.1
+anchor_bottom = 0.1
+offset_left = 428.0
+offset_top = 268.0
+offset_right = 524.0
+offset_bottom = 364.0
+text = "3"
+
+[node name="fase4" type="Button" parent="Button_manager" unique_id=1927440099]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 272.0
+offset_right = 720.0
+offset_bottom = 368.0
+text = "4"
+
+[node name="fase5" type="Button" parent="Button_manager" unique_id=877927506]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 272.0
+offset_right = 912.0
+offset_bottom = 368.0
+text = "5"
+
+[node name="fase6" type="Button" parent="Button_manager" unique_id=1300036669]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 272.0
+offset_right = 1104.0
+offset_bottom = 368.0
+text = "6"
+
+[connection signal="pressed" from="Button_manager/fase1" to="." method="_on_fase_1_pressed"]
+[connection signal="pressed" from="Button_manager/fase2" to="." method="_on_fase_2_pressed"]
+[connection signal="pressed" from="Button_manager/fase3" to="." method="_on_fase_3_pressed"]
+[connection signal="pressed" from="Button_manager/fase4" to="." method="_on_fase_4_pressed"]
+[connection signal="pressed" from="Button_manager/fase5" to="." method="_on_fase_5_pressed"]
+[connection signal="pressed" from="Button_manager/fase6" to="." method="_on_fase_6_pressed"]

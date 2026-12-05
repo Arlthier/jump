@@ -2,9 +2,15 @@ extends CharacterBody2D
 
 var color_state = "blue"
 var grav = 10
-
+var coin := 0
+signal respawned
+var health := 10
 func _ready():
 	$AnimatedSprite2D.play("bludle")
+
+func respawn():
+	
+	self.global_position = Vector2(0, 0)
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
@@ -56,7 +62,17 @@ func _physics_process(delta: float) -> void:
 func die():
 	velocity = Vector2.ZERO
 	set_physics_process(false)
+	get_node("../UI/CanvasLayer").died()
+
+func take_damage(damage: int):
+	health -= damage
+	
+	if health <= 0:
+		respawned.emit()
 
 func _input(event):
 	if event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
+
+func collect_coin() -> void:
+	coin += 1
