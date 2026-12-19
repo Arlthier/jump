@@ -3,6 +3,7 @@ extends CharacterBody2D
 var color_state = "blue"
 var grav = 10
 var coin := 0
+signal coin_collected
 signal respawned
 var health := 10
 func _ready():
@@ -76,3 +77,4 @@ func _input(event):
 
 func collect_coin() -> void:
 	coin += 1
+	coin_collected.emit()
