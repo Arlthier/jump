@@ -20,7 +20,7 @@ func _on_fase_2_pressed() -> void:
 
 
 func _on_fase_3_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://teste.tscn")
 
 
 func _on_fase_4_pressed() -> void:

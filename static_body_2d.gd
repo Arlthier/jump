@@ -1,7 +1,7 @@
 extends StaticBody2D
 
-var platform_color = "blue"
-var changeable = false
+@export_enum("blue", "orange") var platform_color: String = "blue"
+@export var changeable := false
 
 var blue_texture = preload("res://blue.png")
 var orange_texture = preload("res://oran.png")

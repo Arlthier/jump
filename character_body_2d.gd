@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0
 
-	if is_on_floor() and Input.is_action_just_pressed("ui_up"):
+	if is_on_floor() and Input.is_action_just_pressed("Jump"):
 		velocity.y = -300
 
 		if color_state == "blue":
@@ -51,14 +51,13 @@ func _physics_process(delta: float) -> void:
 			$AnimatedSprite2D.play("oradle")
 
 	# morte
-	if is_on_floor():
-		var collision = get_last_slide_collision()
-		if collision:
-			var obj = collision.get_collider()
-			if obj.is_in_group("platform"):
-				var p_color = obj.get_platform_color()
-				if p_color != color_state:
-					die()
+	for i in get_slide_collision_count():
+		var c = get_slide_collision(i)
+		var obj = c.get_collider()
+		if c.get_normal().y < -0.7 and obj.is_in_group("platform"):
+			if obj.get_platform_color() != color_state:
+				die()
+				return
 
 func die():
 	velocity = Vector2.ZERO
